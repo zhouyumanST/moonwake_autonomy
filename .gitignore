@@ -1,0 +1,14 @@
+/build/
+/install/
+/log/
+/results/
+**/__pycache__/
+*.pyc
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.zip
+*.tar.gz
+/detections.csv
+/moonwake_buoy_detector

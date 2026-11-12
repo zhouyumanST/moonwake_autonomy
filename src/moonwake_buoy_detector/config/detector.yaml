@@ -1,0 +1,61 @@
+# Connectivity mode: supply matching real calibration before formal acceptance.
+buoy_detector:
+  ros__parameters:
+    min_area: 100.0
+    max_ratio: 3.0
+    hsv_lower: [34, 50, 100]
+    hsv_upper: [89, 255, 255]
+    kernel_size: [3, 3]
+    kernel_shape: 0
+    morphology_iterations: 1
+    require_calibration: false
+    camera_width: 0
+    camera_height: 0
+    camera_matrix: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    calibration_version: ''
+    calibration_frame_id: video_camera
+    distortion_model: plumb_bob
+    video_path: /home/st/moonwake_autonomy/src/moonwake_buoy_detector/test_data/MEBCvideo.mp4
+    frame_id: video_camera
+    output_dir: results/offline
+    save_csv: true
+    save_video: true
+    show_window: false
+    max_frames: 0
+video_image_publisher:
+  ros__parameters:
+    video_path: /home/st/moonwake_autonomy/src/moonwake_buoy_detector/test_data/MEBCvideo.mp4
+    frame_id: video_camera
+    publish_fps: 5.0
+    loop_video: false
+    camera_width: 0
+    camera_height: 0
+    camera_matrix: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    calibration_version: ''
+    calibration_frame_id: video_camera
+    distortion_model: plumb_bob
+buoy_image_listener:
+  ros__parameters:
+    min_area: 50.0
+    max_ratio: 3.0
+    hsv_lower: [34, 50, 100]
+    hsv_upper: [89, 255, 255]
+    kernel_size: [3, 3]
+    kernel_shape: 0
+    morphology_iterations: 1
+    require_calibration: false
+    camera_width: 0
+    camera_height: 0
+    camera_matrix: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    calibration_version: ''
+    calibration_frame_id: video_camera
+    distortion_model: plumb_bob
+    output_dir: results/live
+    save_csv: true
+    save_video: true
+    show_window: false
+    output_fps: 30.0
+    max_age_ms: 2000.0
+    future_tolerance_ms: 100.0
+    publish_debug: false
+    publish_mask: false

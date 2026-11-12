@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(buoy_core_smoke LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc calib3d videoio imgcodecs highgui)
+add_executable(core_smoke core_smoke_test.cpp ../src/buoy_detection.cpp)
+target_include_directories(core_smoke PRIVATE ../include ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(core_smoke PRIVATE ${OpenCV_LIBS})
